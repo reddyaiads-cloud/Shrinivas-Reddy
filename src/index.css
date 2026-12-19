@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F2;
+  --color-linen: #F2ECE3;
+  --color-pearl: #FFFDF9;
+  --color-ink: #23201B;
+  --color-taupe: #635A4F;
+  --color-sand: #C8B69E;
+  --color-blush: #EFE3DC;
+  --color-sage: #4F5B4B;
+  --color-sage-deep: #3C4639;
+  --color-sage-soft: #E5EEE7;
+
+  /* Soft pastel calendar statuses (no neon!) */
+  --color-cal-open-bg: #E3EFE6;
+  --color-cal-open-border: #B9D4C0;
+  --color-cal-open-ink: #2B593A;
+  --color-cal-open-dot: #588F6A;
+
+  --color-cal-booked-bg: #F5DFDD;
+  --color-cal-booked-border: #DFB8B4;
+  --color-cal-booked-ink: #8C3B36;
+  --color-cal-booked-dot: #B8655F;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF7F2;
+    color: #23201B;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(239, 227, 220, 0.55), transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(227, 239, 230, 0.45), transparent 38%),
+      radial-gradient(circle at 70% 72%, rgba(238, 229, 214, 0.55), transparent 45%),
+      #FAF7F2;
+    color: #23201B;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4F5B4B;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft pastel Apple "liquid glass" surface system */
+@layer components {
+  .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 253, 249, 0.84) 0%,
+      rgba(244, 238, 230, 0.68) 100%
+    );
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid rgba(115, 102, 86, 0.16);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 0 rgba(200, 182, 158, 0.14),
+      0 18px 42px -20px rgba(56, 46, 36, 0.16);
+  }
+
+  .liquid-glass-strong {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 254, 251, 0.96) 0%,
+      rgba(245, 239, 231, 0.92) 100%
+    );
+    backdrop-filter: blur(28px) saturate(145%);
+    -webkit-backdrop-filter: blur(28px) saturate(145%);
+    border: 1px solid rgba(115, 102, 86, 0.2);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+      0 26px 65px -20px rgba(48, 39, 30, 0.22);
+  }
+
+  .liquid-glass-pill {
+    background: linear-gradient(
+      135deg,
+      rgba(79, 91, 75, 0.96) 0%,
+      rgba(56, 65, 53, 0.98) 100%
+    );
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 253, 249, 0.28);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+      0 14px 36px -10px rgba(35, 32, 27, 0.42);
+  }
+
+  .glass-btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.35) 45%,
+      transparent 72%
+    );
+    transform: translateX(-120%);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .glass-btn:hover::after,
+  .glass-btn:focus-visible::after {
+    transform: translateX(120%);
+  }
+
+  .glass-btn:active {
+    transform: scale(0.975);
+  }
+
+  .glass-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      118deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.28) 46%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .glass-sweep:hover::before {
+    transform: translateX(120%);
+  }
+
+  /* Authentic iOS / phone calendar sheet styling */
+  .phone-calendar-sheet {
+    background: #FFFDF9;
+    border: 1px solid rgba(115, 102, 86, 0.14);
+    box-shadow:
+      0 24px 60px -24px rgba(48, 39, 30, 0.16),
+      0 4px 16px -6px rgba(48, 39, 30, 0.06);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pastelShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-bone {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 224, 212, 0.7) 0%,
+    rgba(255, 253, 249, 0.9) 50%,
+    rgba(232, 224, 212, 0.7) 100%
+  );
+  background-size: 200% 100%;
+  animation: pastelShimmer 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-btn::after,
+  .glass-sweep::before,
+  .skeleton-bone {
+    animation: none !important;
+    transition: none !important;
+  }
+}
